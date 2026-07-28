@@ -1,10 +1,10 @@
 services:
   wzry:
-    # 方式 A：服务器源码构建（首次部署用这行）
-    build: .
-    # 方式 B：拉取 GitHub Actions 构建好的镜像（把 build 注释掉，取消下面注释，替换 USER 为你的 GitHub 用户名）
-    # image: ghcr.io/USER/wzry:latest
+    # 默认拉取 GHCR 镜像（服务器友好：clone 后直接 up 即可）
+    image: ghcr.io/snail46/wzry:latest
     container_name: wzry
     ports:
       - "35265:80"
     restart: unless-stopped
+    # 本地源码构建时取消下面注释（替代 image）
+    # build: .
